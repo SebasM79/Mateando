@@ -10,141 +10,198 @@
 
     <!-- Encabezado Superior -->
     <header class="app-header">
-        <div class="brand-badge" id="brand-badge" title="Ir al menú">
-            <img src="/static/images/mate-art.svg" alt="Mateando Logo">
-            <div>
-                <h1 class="brand-title">Mateando</h1>
-                <div class="brand-tagline">Rondas organizadas, mates perfectos</div>
+        <div class="header-left">
+            <button type="button" id="btn-back" class="btn-back" title="Volver a la pantalla anterior" style="display: none;">←</button>
+            <div class="brand-badge" id="brand-badge" title="Ir al menú">
+                <img src="/static/images/mate-art.svg" alt="Mateando Logo">
+                <div>
+                    <h1 class="brand-title">Mateando</h1>
+                    <div class="brand-tagline">Rondas organizadas, mates perfectos</div>
+                </div>
             </div>
         </div>
-        <div id="user-chip" class="user-chip" style="display: none;" title="Haz clic para cambiar usuario">
+        <div id="user-chip" class="user-chip" style="display: none;" title="Cerrar sesión">
             <div id="user-chip-avatar" class="user-chip-avatar">C</div>
             <span id="user-chip-name">Cebador</span>
-            <span class="user-chip-logout" id="btn-user-switch" title="Cambiar usuario">⇄</span>
+            <span class="user-chip-logout" title="Cerrar sesión">⎋</span>
         </div>
     </header>
 
-    <!-- Contenedor Principal de Pantallas -->
     <main class="app-container">
 
         <!-- ========================================== -->
-        <!-- PANTALLA 1: BIENVENIDA                     -->
+        <!-- PANTALLA INICIAL: INGRESO                  -->
         <!-- ========================================== -->
-        <section id="screen-welcome" class="screen active">
+        <section id="screen-welcome" class="screen">
             <div class="welcome-hero">
                 <img src="/static/images/mate-art.svg" alt="Mateando" class="welcome-logo">
                 <h2 class="welcome-title">¡Bienvenido a Mateando!</h2>
                 <p class="welcome-desc">
-                    El asistente inteligente para el cebador. Nunca más te olvides a quién le toca el mate, 
-                    controla los tiempos para que nadie se duerma y gestiona quién se baja de la ronda.
+                    El asistente del cebador: a quién le toca, cuánto tiempo tiene y quién se baja de la ronda.
                 </p>
 
                 <div class="welcome-buttons">
-                    <button type="button" id="btn-first-time" class="btn-apple">
-                        <span>✨ Ingresas por primera vez</span>
+                    <button type="button" id="btn-goto-register" class="btn-apple">
+                        <span>✨ Ingreso por primera vez</span>
                     </button>
-                    <button type="button" id="btn-ready-mate" class="btn-apple">
-                        <span>🧉 Estoy para tomar un mate</span>
-                    </button>
+
+                    <div class="auth-divider">YA TENGO USUARIO</div>
+
+                    <form id="form-login" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">Mail</label>
+                            <input type="email" id="login-email" class="form-input" placeholder="tu@mail.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">Contraseña</label>
+                            <input type="password" id="login-password" class="form-input" placeholder="Tu contraseña" required autocomplete="current-password">
+                        </div>
+                        <div class="auth-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="login-remember" checked>
+                                <span>Mantener sesión iniciada</span>
+                            </label>
+                            <button type="button" id="btn-goto-forgot" class="link-button">Olvidé mi contraseña</button>
+                        </div>
+                        <button type="submit" class="btn-apple">
+                            <span>🧉 Ingresar</span>
+                        </button>
+                    </form>
+
+                    <div class="google-auth-block" style="display: none;">
+                        <div class="auth-divider">O</div>
+                        <a href="/api/auth/google/login" class="btn-google" style="text-decoration: none;">
+                            <svg viewBox="0 0 48 48">
+                                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                            </svg>
+                            <span>Continuar con Google</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- PANTALLA: IDENTIFICACIÓN / LOGIN          -->
-        <!-- ========================================== -->
-        <section id="screen-login" class="screen">
-            <h2 class="welcome-title" style="text-align: center; margin-bottom: 6px;">¿Quién ceba hoy? 🧉</h2>
-            <p class="welcome-desc" style="text-align: center; margin-bottom: 20px;">
-                Ingresa tu nombre de usuario para cargar tu perfil y personalizar tu ronda.
-            </p>
-
-            <form id="form-login">
-                <div class="form-group">
-                    <label for="login-username" class="form-label">Nombre de usuario</label>
-                    <input type="text" id="login-username" class="form-input" placeholder="Ej: Sebas, Mari, o tu apodo" required autocomplete="username">
-                </div>
-
-                <div id="login-recent-users-container" style="display: none; margin-bottom: 16px;">
-                    <div style="font-size: 0.82rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px;">Usuarios recientes guardados en este equipo:</div>
-                    <div id="login-recent-chips" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
-                </div>
-
-                <button type="submit" class="btn-apple">
-                    <span>🧉 Entrar a Tomar Mate</span>
-                </button>
-            </form>
-
-            <div style="margin-top: 18px; text-align: center;">
-                <button type="button" id="btn-goto-register-from-login" class="btn-secondary" style="font-size: 0.88rem;">
-                    ¿Nuevo aquí? Crea tu usuario por primera vez
-                </button>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- PANTALLA 2: REGISTRO / AUTENTICACIÓN       -->
+        <!-- PANTALLA: CREAR USUARIO                    -->
         <!-- ========================================== -->
         <section id="screen-register" class="screen">
-            <h2 class="welcome-title" style="text-align: center; margin-bottom: 6px;">Crear tu Perfil</h2>
+            <h2 class="welcome-title" style="text-align: center; margin-bottom: 6px;">Crear usuario</h2>
             <p class="welcome-desc" style="text-align: center; margin-bottom: 20px;">
-                Personaliza tu experiencia de cebador o conéctate al instante.
+                Con tu cuenta vas a poder guardar tus rondas y repetirlas cuando quieras.
             </p>
 
-            <form id="form-register">
+            <form id="form-register" class="auth-form">
                 <div class="form-group">
-                    <label for="reg-name" class="form-label">Nombre completo</label>
-                    <input type="text" id="reg-name" class="form-input" placeholder="Ej: Sebastián" required>
+                    <label for="reg-email" class="form-label">Mail</label>
+                    <input type="email" id="reg-email" class="form-input" placeholder="tu@mail.com" required autocomplete="email">
                 </div>
-
                 <div class="form-group">
-                    <label for="reg-age" class="form-label">Edad (opcional)</label>
-                    <input type="number" id="reg-age" class="form-input" placeholder="Ej: 28" min="1" max="120">
+                    <label for="reg-nickname" class="form-label">Apodo</label>
+                    <input type="text" id="reg-nickname" class="form-input" placeholder="Ej: Sebas" required minlength="2" maxlength="30" autocomplete="nickname">
                 </div>
-
                 <div class="form-group">
-                    <label for="reg-username" class="form-label">Nombre de usuario único</label>
-                    <input type="text" id="reg-username" class="form-input" placeholder="Ej: sebas_cebador" required>
+                    <label for="reg-password" class="form-label">Contraseña (mínimo 8 caracteres)</label>
+                    <input type="password" id="reg-password" class="form-input" required minlength="8" autocomplete="new-password">
                 </div>
-
-                <button type="submit" id="btn-submit-register" class="btn-apple" style="margin-top: 10px;">
-                    <span>Crear Usuario y Continuar</span>
+                <div class="form-group">
+                    <label for="reg-password2" class="form-label">Repetir contraseña</label>
+                    <input type="password" id="reg-password2" class="form-input" required minlength="8" autocomplete="new-password">
+                </div>
+                <div class="auth-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="reg-remember" checked>
+                        <span>Mantener sesión iniciada</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn-apple">
+                    <span>Crear usuario y continuar</span>
                 </button>
             </form>
 
-            <div class="auth-divider">O TAMBIÉN</div>
-
-            <button type="button" id="btn-google-login" class="btn-google">
-                <svg viewBox="0 0 48 48">
-                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                </svg>
-                <span>Continuar con Google</span>
-            </button>
-
-            <div style="margin-top: 14px; text-align: center;">
-                <button type="button" id="btn-goto-login-from-reg" class="btn-secondary" style="font-size: 0.88rem;">
-                    ¿Ya tienes usuario? Inicia sesión aquí
-                </button>
+            <div class="google-auth-block" style="display: none;">
+                <div class="auth-divider">O</div>
+                <a href="/api/auth/google/login" class="btn-google" style="text-decoration: none;">
+                    <svg viewBox="0 0 48 48">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                    </svg>
+                    <span>Continuar con Google</span>
+                </a>
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- PANTALLA 3: MENÚ DE RONDAS                 -->
+        <!-- PANTALLA: OLVIDÉ MI CONTRASEÑA             -->
+        <!-- ========================================== -->
+        <section id="screen-forgot" class="screen">
+            <h2 class="welcome-title" style="text-align: center; margin-bottom: 6px;">Recuperar contraseña</h2>
+            <p class="welcome-desc" style="text-align: center; margin-bottom: 20px;">
+                Te mandamos un mail con un link para elegir una contraseña nueva.
+            </p>
+            <form id="form-forgot" class="auth-form">
+                <div class="form-group">
+                    <label for="forgot-email" class="form-label">Mail de tu cuenta</label>
+                    <input type="email" id="forgot-email" class="form-input" placeholder="tu@mail.com" required autocomplete="email">
+                </div>
+                <button type="submit" class="btn-apple">
+                    <span>📧 Enviar link</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PANTALLA: NUEVA CONTRASEÑA                 -->
+        <!-- ========================================== -->
+        <section id="screen-reset" class="screen">
+            <h2 class="welcome-title" style="text-align: center; margin-bottom: 6px;">Nueva contraseña</h2>
+            <p class="welcome-desc" style="text-align: center; margin-bottom: 20px;">
+                Elegí tu nueva contraseña para Mateando.
+            </p>
+            <form id="form-reset" class="auth-form">
+                <div class="form-group">
+                    <label for="reset-password" class="form-label">Contraseña nueva (mínimo 8 caracteres)</label>
+                    <input type="password" id="reset-password" class="form-input" required minlength="8" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="reset-password2" class="form-label">Repetir contraseña</label>
+                    <input type="password" id="reset-password2" class="form-input" required minlength="8" autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-apple">
+                    <span>Guardar contraseña</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PANTALLA: MENÚ DE RONDAS                   -->
         <!-- ========================================== -->
         <section id="screen-menu" class="screen">
-            <h2 class="welcome-title" style="text-align: center;">¿Cómo tomamos hoy?</h2>
+            <h2 class="welcome-title" style="text-align: center;" id="menu-greeting">¿Cómo tomamos hoy?</h2>
             <p class="welcome-desc" style="text-align: center;">
-                Selecciona la modalidad para comenzar a cebar la ronda.
+                Elegí la modalidad para comenzar a cebar la ronda.
             </p>
+
+            <div id="resume-banner" class="resume-banner" style="display: none;">
+                <div>
+                    <strong>Tenés una mateada sin terminar</strong>
+                    <div id="resume-banner-detail" class="resume-banner-detail"></div>
+                </div>
+                <div class="resume-banner-actions">
+                    <button type="button" id="btn-resume-session" class="btn-apple">▶ Reanudar</button>
+                    <button type="button" id="btn-discard-session" class="btn-secondary">Descartar</button>
+                </div>
+            </div>
 
             <div class="menu-options">
                 <button type="button" id="btn-menu-nueva-ronda" class="btn-apple menu-card-btn">
                     <div class="card-content">
                         <span class="card-title">Nueva ronda</span>
-                        <span class="card-sub">Configura participantes, frecuencias y tiempo de alarma</span>
+                        <span class="card-sub">Configurá participantes, frecuencias, alarma y termo</span>
                     </div>
                     <span class="menu-icon">➕</span>
                 </button>
@@ -152,7 +209,7 @@
                 <button type="button" id="btn-menu-ronda-guardada" class="btn-apple menu-card-btn">
                     <div class="card-content">
                         <span class="card-title">Ronda guardada</span>
-                        <span class="card-sub">Carga tus grupos frecuentes de amigos, familia o trabajo</span>
+                        <span class="card-sub">Repetí o editá tus rondas de amigos, familia o trabajo</span>
                     </div>
                     <span class="menu-icon">📁</span>
                 </button>
@@ -160,53 +217,46 @@
                 <button type="button" id="btn-menu-ronda-rapida" class="btn-apple menu-card-btn">
                     <div class="card-content">
                         <span class="card-title">Ronda rápida</span>
-                        <span class="card-sub">Comienza al instante solo por esta vez sin configuraciones previas</span>
+                        <span class="card-sub">Cantidad de personas, cebador, tiempo y sonido, ¡y a cebar!</span>
                     </div>
                     <span class="menu-icon">⚡</span>
                 </button>
             </div>
+
+            <button type="button" id="btn-logout" class="btn-secondary" style="margin-top: 18px;">Cerrar sesión</button>
         </section>
 
         <!-- ========================================== -->
-        <!-- PANTALLA 4: CONFIGURACIÓN DE RONDA         -->
+        <!-- PANTALLA: RONDAS GUARDADAS                 -->
+        <!-- ========================================== -->
+        <section id="screen-saved" class="screen">
+            <h2 class="screen-title">📁 Rondas guardadas</h2>
+            <div id="saved-rounds-list"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PANTALLA: CONFIGURACIÓN DE RONDA           -->
         <!-- ========================================== -->
         <section id="screen-config" class="screen">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--green-dark);">Configurar Ronda</h2>
-                <button type="button" id="btn-config-back" class="btn-secondary" style="width: auto; padding: 6px 12px; font-size: 0.85rem;">← Volver</button>
-            </div>
+            <h2 class="screen-title" id="config-title">Configurar ronda</h2>
 
-            <!-- Sección Participantes -->
             <div class="config-section">
                 <div class="participants-header">
-                    <span class="config-section-title">👥 Participantes de la Ronda</span>
+                    <span class="config-section-title">👥 Participantes de la ronda</span>
                     <button type="button" id="btn-add-participant" class="btn-add-person">+ Agregar persona</button>
                 </div>
-                <div id="participants-container">
-                    <!-- Se llena dinámicamente con JS -->
-                </div>
+                <div id="participants-container"></div>
                 <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">
-                    💡 Marca quién es el cebador y ajusta si alguien toma salteado (ej. toma 1 vuelta y saltea la siguiente).
+                    💡 Marcá quién es el cebador y ajustá si alguien toma salteado.
                 </p>
             </div>
 
-            <!-- Sección Reglas y Tiempos -->
             <div class="config-section">
-                <div class="config-section-title">⏱️ Alarma y Forma de Entrega</div>
-                
+                <div class="config-section-title">⏱️ Alarma y forma de entrega</div>
+
                 <div class="form-group">
-                    <label for="config-alarm-time" class="form-label">
-                        Tiempo máximo antes de que suene la alarma (minutos)
-                    </label>
-                    <select id="config-alarm-time" class="form-select">
-                        <option value="0.166">10 segundos (Modo prueba rápida)</option>
-                        <option value="0.5">30 segundos</option>
-                        <option value="1" selected>1 minuto (Recomendado)</option>
-                        <option value="1.5">1 minuto y medio</option>
-                        <option value="2">2 minutos</option>
-                        <option value="3">3 minutos</option>
-                        <option value="5">5 minutos</option>
-                    </select>
+                    <label for="config-alarm-time" class="form-label">Tiempo máximo antes de que suene la alarma</label>
+                    <select id="config-alarm-time" class="form-select time-select"></select>
                 </div>
 
                 <div class="form-group">
@@ -217,21 +267,14 @@
                     </select>
                 </div>
 
-                <!-- Sonido de Alarma -->
                 <div class="form-group">
                     <label for="config-alarm-sound" class="form-label">Sonido de la alarma</label>
                     <div style="display: flex; gap: 8px;">
-                        <select id="config-alarm-sound" class="form-select" style="flex: 1;">
-                            <option value="pava" selected>🫖 Silbido de pava hirviendo (Tradicional)</option>
-                            <option value="campana">🔔 Campanilla rítmica de cocina</option>
-                        </select>
-                        <button type="button" id="btn-preview-sound" class="btn-secondary" style="width: auto; padding: 10px 14px; white-space: nowrap;" title="Escuchar sonido">
-                            🔊 Probar
-                        </button>
+                        <select id="config-alarm-sound" class="form-select sound-select" style="flex: 1;"></select>
+                        <button type="button" class="btn-secondary btn-preview-sound" data-target="config-alarm-sound" style="width: auto; padding: 10px 14px; white-space: nowrap;">🔊 Probar</button>
                     </div>
                 </div>
 
-                <!-- Capacidad del Termo -->
                 <div class="form-group">
                     <label for="config-termo-capacity" class="form-label">Capacidad de agua del termo</label>
                     <select id="config-termo-capacity" class="form-select">
@@ -243,25 +286,63 @@
                 </div>
 
                 <div class="form-group" style="margin-bottom: 0;">
-                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--green-dark);">
-                        <input type="checkbox" id="config-save-checkbox" style="accent-color: var(--green-apple); width: 18px; height: 18px;">
-                        <span>Guardar esta ronda para volver a usarla otro día</span>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="config-save-checkbox">
+                        <span id="config-save-label">Guardar esta ronda para volver a usarla otro día</span>
                     </label>
-                    <input type="text" id="config-group-name" class="form-input" placeholder="Nombre del grupo (ej. Los del Laburo)" style="margin-top: 8px;">
+                    <input type="text" id="config-group-name" class="form-input" placeholder="Nombre de la ronda (ej. Los del Laburo)" maxlength="100" style="margin-top: 8px;">
                 </div>
             </div>
 
-            <!-- Botón Empezar a Cebar -->
-            <button type="button" id="btn-start-cebada" class="btn-apple btn-huge">
-                <span>🚀 Empezar a Cebar</span>
+            <div class="config-actions">
+                <button type="button" id="btn-save-round-only" class="btn-secondary">💾 Guardar ronda</button>
+                <button type="button" id="btn-start-cebada" class="btn-apple btn-huge">
+                    <span>🚀 Empezar a cebar</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PANTALLA: RONDA RÁPIDA                     -->
+        <!-- ========================================== -->
+        <section id="screen-quick" class="screen">
+            <h2 class="screen-title">⚡ Ronda rápida</h2>
+
+            <div class="config-section">
+                <div class="config-section-title">👥 ¿Cuántos toman?</div>
+                <div class="quick-count">
+                    <button type="button" id="btn-quick-minus" class="btn-count">−</button>
+                    <span id="quick-count-value" class="quick-count-value">3</span>
+                    <button type="button" id="btn-quick-plus" class="btn-count">+</button>
+                </div>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin: 12px 0 8px;">Marcá quién ceba (los nombres son opcionales):</p>
+                <div id="quick-participants"></div>
+            </div>
+
+            <div class="config-section">
+                <div class="config-section-title">⏱️ Tiempo y sonido</div>
+                <div class="form-group">
+                    <label for="quick-alarm-time" class="form-label">Tiempo máximo antes de que suene la alarma</label>
+                    <select id="quick-alarm-time" class="form-select time-select"></select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="quick-alarm-sound" class="form-label">Sonido de la alarma</label>
+                    <div style="display: flex; gap: 8px;">
+                        <select id="quick-alarm-sound" class="form-select sound-select" style="flex: 1;"></select>
+                        <button type="button" class="btn-secondary btn-preview-sound" data-target="quick-alarm-sound" style="width: auto; padding: 10px 14px; white-space: nowrap;">🔊 Probar</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="btn-start-quick" class="btn-apple btn-huge">
+                <span>🚀 Empezar a cebar</span>
             </button>
         </section>
 
         <!-- ========================================== -->
-        <!-- PANTALLA 5: INICIO DE CEBADA / RONDA ACTIVA-->
+        <!-- PANTALLA: RONDA ACTIVA                     -->
         <!-- ========================================== -->
         <section id="screen-cebada" class="screen">
-            <!-- Header de la Sesión -->
             <div class="active-cebada-header">
                 <div>
                     <div id="active-round-label" class="round-info-title">Ronda #1</div>
@@ -272,7 +353,6 @@
                 </button>
             </div>
 
-            <!-- Widget Nivel del Termo / Agua Caliente -->
             <div id="termo-widget" class="termo-card-widget">
                 <div class="termo-info-group">
                     <span class="termo-icon-badge">🫖</span>
@@ -291,13 +371,11 @@
                 </button>
             </div>
 
-            <!-- Tarjeta Principal del Turno -->
             <div class="current-turn-card">
                 <span class="turn-tag">Turno Actual</span>
-                <div id="current-drinker-name" class="current-drinker-name">Jorge</div>
+                <div id="current-drinker-name" class="current-drinker-name"></div>
                 <div id="current-drinker-role" class="turn-role-badge">Tomador en la ronda</div>
 
-                <!-- Cronómetro / Alarma Visual -->
                 <div id="timer-container" class="timer-container">
                     <div id="timer-digits" class="timer-digits">01:00</div>
                     <div class="timer-label">Tiempo con el mate antes de la alarma</div>
@@ -306,34 +384,24 @@
                     </div>
                 </div>
 
-                <!-- Botones Principales de Acción para el Cebador -->
                 <div class="cebada-actions">
-                    <!-- Estado 1: Verde manzana para entregar / tomar el mate -->
                     <button type="button" id="btn-deliver-mate" class="btn-apple btn-huge">
-                        <span class="btn-text">Entregar mate a Jorge</span>
+                        <span class="btn-text">Entregar mate</span>
                     </button>
-
-                    <!-- Estado 2: Celeste para recibir / terminar el mate -->
                     <button type="button" id="btn-receive-mate" class="btn-celeste btn-huge" style="display: none;">
                         <span class="btn-text">Recibí mate</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Lista de Participantes con Botón "No quiero más" y "+ Sumar a la ronda" -->
             <div class="roster-card">
                 <div class="roster-title">
                     <span>Participantes en esta Ronda</span>
-                    <button type="button" id="btn-open-add-mid-round" class="btn-add-mid-round">
-                        ➕ Sumar a la ronda
-                    </button>
+                    <button type="button" id="btn-open-add-mid-round" class="btn-add-mid-round">➕ Sumar a la ronda</button>
                 </div>
-                <ul id="active-roster-list" class="roster-list">
-                    <!-- Se genera dinámicamente con JS -->
-                </ul>
+                <ul id="active-roster-list" class="roster-list"></ul>
             </div>
 
-            <!-- Botón Finalizar Mateada -->
             <div style="margin-top: 20px;">
                 <button type="button" id="btn-finish-mateada" class="btn-secondary" style="color: var(--red-alert); border-color: #f1aeb5;">
                     🏁 Finalizar Mateada
@@ -343,9 +411,7 @@
 
     </main>
 
-    <!-- ========================================== -->
-    <!-- MODAL: SUMAR PARTICIPANTE A MITAD DE RONDA  -->
-    <!-- ========================================== -->
+    <!-- MODAL: SUMAR PARTICIPANTE A MITAD DE RONDA -->
     <div id="modal-add-mid-round" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-header">
@@ -355,7 +421,7 @@
             <form id="form-add-mid-round">
                 <div class="form-group">
                     <label for="mid-name" class="form-label">Nombre del nuevo participante</label>
-                    <input type="text" id="mid-name" class="form-input" placeholder="Ej: Lucas" required autocomplete="off">
+                    <input type="text" id="mid-name" class="form-input" placeholder="Ej: Lucas" required maxlength="50" autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="mid-frequency" class="form-label">Forma de tomar mate</label>
@@ -366,8 +432,8 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: var(--green-dark); cursor: pointer;">
-                        <input type="checkbox" id="mid-drink-now" checked style="accent-color: var(--green-apple); width: 18px; height: 18px;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="mid-drink-now" checked>
                         <span>¿Toma mate en esta misma vuelta?</span>
                     </label>
                 </div>
@@ -378,69 +444,7 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL: GOOGLE OAUTH IDENTIFICATION         -->
-    <!-- ========================================== -->
-    <div id="modal-google-auth" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
-                    <svg style="width: 24px; height: 24px;" viewBox="0 0 48 48">
-                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                    </svg>
-                    <span>Conectar con Google</span>
-                </h3>
-                <button type="button" id="btn-close-google-modal" class="btn-close-modal">&times;</button>
-            </div>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-                Valida tu usuario con la API de Google Identity para guardar tus rondas:
-            </p>
-
-            <div style="display: flex; flex-direction: column; gap: 12px;">
-                <a href="/api/auth/google/login" id="btn-google-oauth-link" class="btn-google" style="text-decoration: none;">
-                    <span>🌐 Iniciar sesión con Google Accounts</span>
-                </a>
-
-                <div class="auth-divider">O VALIDA TU CORREO DE GOOGLE DIRECTAMENTE</div>
-
-                <form id="form-google-direct">
-                    <div class="form-group">
-                        <label for="google-direct-email" class="form-label">Correo de Google (@gmail.com)</label>
-                        <input type="email" id="google-direct-email" class="form-input" placeholder="tu.nombre@gmail.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="google-direct-name" class="form-label">Tu nombre visible</label>
-                        <input type="text" id="google-direct-name" class="form-input" placeholder="Ej: Sebas">
-                    </div>
-                    <button type="submit" class="btn-apple">
-                        <span>Validar Cuenta de Google</span>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL: RONDAS GUARDADAS                    -->
-    <!-- ========================================== -->
-    <div id="modal-saved-groups" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">📁 Rondas Guardadas</h3>
-                <button type="button" id="btn-close-saved-modal" class="btn-close-modal">&times;</button>
-            </div>
-            <div id="saved-groups-list">
-                <!-- Se puebla con JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL: RESUMEN DE MATEADA FINALIZADA        -->
-    <!-- ========================================== -->
+    <!-- MODAL: RESUMEN DE MATEADA FINALIZADA -->
     <div id="modal-summary" class="modal-overlay">
         <div class="modal-content" style="text-align: center;">
             <div class="modal-header">
@@ -450,41 +454,37 @@
 
             <div style="font-size: 2.8rem; margin: 10px 0;">🧉✨</div>
             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">
-                ¡Excelente ronda de mates! Aquí están los resultados de la sesión:
+                ¡Excelente ronda de mates! Estos son los resultados:
             </p>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 20px;">
-                <div style="background: var(--bg-aqua-light); padding: 12px 6px; border-radius: var(--radius-md);">
-                    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">TOTAL MATES</div>
-                    <div id="summary-total-mates" style="font-size: 1.5rem; font-weight: 900; color: var(--green-dark);">0</div>
+                <div class="summary-stat">
+                    <div class="summary-stat-label">TOTAL MATES</div>
+                    <div id="summary-total-mates" class="summary-stat-value">0</div>
                 </div>
-                <div style="background: var(--bg-aqua-light); padding: 12px 6px; border-radius: var(--radius-md);">
-                    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">RONDAS</div>
-                    <div id="summary-total-rounds" style="font-size: 1.5rem; font-weight: 900; color: var(--green-dark);">0</div>
+                <div class="summary-stat">
+                    <div class="summary-stat-label">RONDAS</div>
+                    <div id="summary-total-rounds" class="summary-stat-value">0</div>
                 </div>
-                <div style="background: var(--bg-aqua-light); padding: 12px 6px; border-radius: var(--radius-md);">
-                    <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">DURACIÓN</div>
-                    <div id="summary-duration" style="font-size: 1.5rem; font-weight: 900; color: var(--green-dark);">0 min</div>
+                <div class="summary-stat">
+                    <div class="summary-stat-label">DURACIÓN</div>
+                    <div id="summary-duration" class="summary-stat-value">0 min</div>
                 </div>
             </div>
 
             <h4 style="font-size: 1rem; font-weight: 800; color: var(--green-dark); margin-bottom: 10px; text-align: left;">
                 Podio de tomadores:
             </h4>
-            <div id="summary-ranking-list" style="margin-bottom: 24px; text-align: left;">
-                <!-- Se puebla con JS -->
-            </div>
+            <div id="summary-ranking-list" style="margin-bottom: 24px; text-align: left;"></div>
 
-            <button type="button" class="btn-apple" onclick="document.getElementById('modal-summary').classList.remove('active'); showScreen('screen-menu');">
+            <button type="button" id="btn-summary-to-menu" class="btn-apple">
                 <span>Volver al Menú Principal</span>
             </button>
         </div>
     </div>
 
-    <!-- Notificación Toast Flotante -->
     <div id="toast-notice" class="toast-notice">Mensaje informativo</div>
 
-    <!-- Scripts -->
     <script src="/static/js/sound.js"></script>
     <script src="/static/js/app.js"></script>
 </body>

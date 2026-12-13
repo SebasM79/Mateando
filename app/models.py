@@ -1,30 +1,71 @@
-from pydantic import BaseModel, Field
-from typing import List, Optional, Any
+import re
+from typing import Any, List, Literal
+
+from pydantic import BaseModel, Field, field_validator
+
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
-class UserCreate(BaseModel):
+def _normalize_email(value: str) -> str:
+    value = (value or "").strip().lower()
+    if not EMAIL_RE.match(value):
+        raise ValueError("Ingresá un mail válido")
+    return value
+
+
+class RegisterRequest(BaseModel):
+    email: str
+    nickname: str = Field(..., min_length=2, max_length=30)
+    password: str = Field(..., min_length=8, max_length=128)
+    remember: bool = False
+
+    _email = field_validator("email")(_normalize_email)
+
+    @field_validator("nickname")
+    @classmethod
+    def _strip_nickname(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 2:
+            raise ValueError("El apodo debe tener al menos 2 caracteres")
+        return value
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str = Field(..., min_length=1, max_length=128)
+    remember: bool = False
+
+    _email = field_validator("email")(_normalize_email)
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+    _email = field_validator("email")(_normalize_email)
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str = Field(..., min_length=10)
+    password: str = Field(..., min_length=8, max_length=128)
+
+
+class ParticipantConfig(BaseModel):
+    name: str = Field(..., min_length=1, max_length=50)
+    isCebador: bool = False
+    frequency: int = Field(1, ge=1, le=3)
+
+
+class RoundConfig(BaseModel):
+    participants: List[ParticipantConfig] = Field(..., min_length=2, max_length=30)
+    holdingTimeSeconds: int = Field(60, ge=5, le=900)
+    deliveryMode: Literal["circle", "random"] = "circle"
+    termoCapacity: int = Field(10, ge=0, le=100)
+    soundType: Literal["pava", "campana"] = "pava"
+
+
+class SaveRoundRequest(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
-    age: Optional[int] = Field(None, ge=1, le=120)
-    username: str = Field(..., min_length=2, max_length=50)
-    auth_provider: str = Field("local")
-
-
-class GoogleLoginRequest(BaseModel):
-    name: Optional[str] = "Usuario Google"
-    email: Optional[str] = "cebador@gmail.com"
-
-
-class MemberModel(BaseModel):
-    name: str
-    is_cebador: bool = False
-    frequency: int = 1  # 1 = toma siempre, 2 = saltea 1 vuelta, 3 = saltea 2 vueltas
-    position: Optional[int] = 0
-
-
-class SaveGroupRequest(BaseModel):
-    group_name: str
-    members: List[MemberModel]
-    user_id: Optional[int] = None
+    config: RoundConfig
 
 
 class HistoryCreateRequest(BaseModel):
